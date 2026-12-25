@@ -4,14 +4,14 @@ A Python automation tool to send messages to multiple contacts via the web clien
 
 ## Stack
 
-- **Language:** Python 3.7+
+- **Language:** Python 3.9+
 - **Automation:** Selenium
 - **Driver:** `webdriver-manager` (ChromeDriver)
 - **Target:** Web client (configure via environment)
 
 ## Requirements
 
-- Python 3.7+
+- Python 3.9+
 - Google Chrome
 - Stable internet connection
 
@@ -47,12 +47,15 @@ A Python automation tool to send messages to multiple contacts via the web clien
    - `+628123456789`
    - `628123456789`
 
+   Spaces and dashes are removed. Lines starting with `#` are comments.
+
 2. **Message**  
    Put the broadcast text in `pesan.txt`. The script reads this file.
 
 ## Project layout
 
-- `main.py` — Entry point and automation script
+- `main.py` — Entry point and classes: `Settings`, `ContactList`, `MessageTemplate`, `WhatsAppSender`, `BroadcastApp`
+- `tests/` — Unit tests (no browser or network needed)
 - `requirements.txt` — Python dependencies
 - `nomor_kontak.txt` — Contact numbers (create locally, gitignored)
 - `pesan.txt` — Message body (create locally, gitignored)
@@ -73,6 +76,12 @@ A Python automation tool to send messages to multiple contacts via the web clien
 
 4. **Sending**  
    The script opens each contact and sends the message with a delay between sends to reduce risk of restrictions.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests
+```
 
 ## Important (anti-ban)
 
